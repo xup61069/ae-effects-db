@@ -1,5 +1,5 @@
 {
-  "version": "ddcf86b0abedeea7",
+  "version": "e983728e731238e8",
   "data": [
     "dist/web/catalog.json",
     "dist/web/locales/zh.json",
@@ -28,10 +28,10 @@
     "curation/search-aliases.ja.json"
   ],
   "integrity": {
-    "dist/web/catalog.json": "9d4d5fb7a32dba66b816bc5ff48a846ff220414629534e6d91f3fec30b6304ca",
-    "dist/web/locales/zh.json": "39b412b253226091a34dfdda3c2b9d183b694aa7bef4b11c51392d70d106573a",
-    "dist/web/locales/en.json": "2ce0cf1a710982ddc14ac6f38e3b45e7462f525243826d4176cf9a114990c33e",
-    "dist/web/locales/ja.json": "dece67df5075d758bd98c2b6a833d8af130a1b23e79c6e23e372bef581700da8",
+    "dist/web/catalog.json": "f2a73fdc404d8a79e87099fc2142cf4a6add6572e7025553c3a0417a42666358",
+    "dist/web/locales/zh.json": "f4023eaedc8acd8224619d2c4890b0e6588b4decabbdc638568186157593d7b0",
+    "dist/web/locales/en.json": "3a0dbf96073780e35f5c35af54d3cbf4be9eb19b1e10ea076b1d4baf92be890a",
+    "dist/web/locales/ja.json": "0e44cc3230a79f14eb381e1124ba41d9af0a7d16ee66e6986fae6c5b222f3411",
     "./": "7255456cd8fac92ec1fba36fee13c1b5a97f455f02b61a278cb1730fcf2aac1e",
     "index.html": "7255456cd8fac92ec1fba36fee13c1b5a97f455f02b61a278cb1730fcf2aac1e",
     "i18n.js": "754b08bbf3e67284f96c3b06196e7b3f7cf1cc8ed2245333e98801b132ee3007",
@@ -46,7 +46,7 @@
     "assets/icon.svg": "19e65fb1f3685df59604cc2db37a2bdba560aadc4fef1ef88277b978c92c7d91",
     "assets/art.js": "7b63cada39942fa48cee38b23c8b23970a21c487a3774623ec16ac99ffa9c084",
     "manifest.webmanifest": "d444e66a092aafe6985bd8b67e15296707c45cbb50b95963b1dc38ed52014102",
-    "service-worker.js": "e498ca15fc65527e948908af8298333e783fb13a496c4e8037700ad884c972ea",
+    "service-worker.js": "ac89417f99d5c85ed89aefa0997086145c2afe2b054fc1b862d138b9db722611",
     "curation/popularity.json": "e0f24e6c2871aa360712425ee9d7e0420bcaae67b24bdca50f568906b37e4f56",
     "curation/localization.json": "07b677be774124ca663f2613bd932654de790441235f6a98dc7ae2820ef79062",
     "curation/search.json": "ce8c74d113836f1aeff0535891382ff51c3a376c8aeecda50d63a460ace7e7d8",

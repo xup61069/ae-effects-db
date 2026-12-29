@@ -187,6 +187,14 @@ KIND_OVERRIDES = {
     "Fake3D Box": "script",
     "Find Intersections": "plugin",
     "Popcorn!": "script",
+    "AiBow Grid": "plugin",
+    "Compose": "plugin",
+    "Cosmic": "plugin",
+    "DreamGlare": "plugin",
+    "Glassary": "plugin",
+    "LightWrap": "plugin",
+    "NeuRenamer": "plugin",
+    "Group Therapy": "plugin",
 }
 
 def classify(filename, row):

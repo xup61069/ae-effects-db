@@ -1,5 +1,5 @@
 # After Effects 特效／外掛索引（繁體中文）
-# 共 3045 筆　格式：名稱｜來源｜型態｜分類｜說明｜官方連結
+# 共 3142 筆　格式：名稱｜來源｜型態｜分類｜說明｜官方連結
 # 完整資料（含中英搜尋標籤、外觀描述）：dist/all.jsonl
 # 線上搜尋：https://xup61069.github.io/ae-effects-db/
 Deep Glow 2｜aescripts｜plugin｜glow｜從高光產生自然的指數衰減電影級輝光；第二代加入影像式輝光、RGB 半徑、鏡頭污漬紋理、多色染色與電影色調映射。｜https://aescripts.com/deep-glow/
@@ -1018,6 +1018,66 @@ Shape It｜aescripts｜script｜generate｜在 AE 中儲存並重複使用 2D �
 Tambourine｜aescripts｜script｜generate｜在 AE 與 Premiere 內直接生成 AI 音樂與音效。透過描述文字與選擇風格、情緒、主題，即可產出最長 120 秒的背景音樂或單發音效（如撞擊、過場），並直接置入時間軸。內建生成配額管理與提示詞歷史記錄。｜https://aescripts.com/tambourine/
 XML2AE｜aescripts｜script｜utility｜在 After Effects 中重建來自 FCP7 XML 或 AAF 的剪輯。自動掃描素材資料夾、比對時碼與名稱、解決素材衝突，並建立精準保留剪輯節奏、變速與基本變形屬性的 AE 合成。專為影視後期 Conform 與 VFX 準備流程設計。｜https://aescripts.com/xml2ae/
 Gulp｜aescripts｜script｜utility｜專為 CGI 算圖設計的媒體瀏覽器與合成組建工具。能直接在 AE 面板中瀏覽數千個 EXR 序列、解析標頭資訊（通道、色彩空間），並一鍵建立已自動分配混合模式、深度映射與遮罩拆分的合成，大幅簡化多通道合成流程。｜https://aescripts.com/gulp/
+AAF Exporter｜aescripts｜script｜workflow｜在 After Effects 內把合成匯出成 AAF：音訊 AAF 可送到 Pro Tools 混音（每個聲道一條 mono 24-bit 48 kHz 音軌），影音 AAF 可交給 DaVinci Resolve、Premiere Pro 或 Media Composer 調色與剪接。每個圖層各自成軌、自動攤平預合成、來源素材連結並複製到單一資料夾，也會切掉低於 -60 dB 的靜音段落。｜https://aescripts.com/aaf-exporter/
+Add Sauce｜aescripts｜script｜workflow｜把一組調整圖層（或一般圖層、實色層、影片素材圖層）連同上面的效果與所有屬性一起存成面板中的項目，之後勾選想要的項目、按一下 Add sauce，就會依清單順序重建整疊圖層。可以建立多組不同風格的「醬料包」，一鍵套用。｜https://aescripts.com/add-sauce/
+AE Banner Bridge｜aescripts｜script｜render｜把 After Effects 合成輸出成 HTML5 橫幅廣告與網頁動畫的腳本面板。以 9 個分頁把 AE 變成視覺化的網頁動畫編輯器，內含複雜 DOM 動畫預設，並輸出完整的 HTML／CSS／JS 與圖片檔，適合不想用 Adobe Animate 或 Google Web Designer 的動態設計師。｜https://aescripts.com/ae-banner-bridge/
+AE Clouds｜aescripts｜plugin｜generate｜在 After Effects 內產生真正的體積雲：以公尺為單位放置 3D 雲朵、塑形、用太陽打光，並讓合成攝影機穿梭其中。內建 8 種預設（從寫實積雲到動畫賽璐璐風格）以及地面霧與低層薄霧，不需素材或 3D 軟體。原生特效外掛，每格算圖，支援 GPU（Windows CUDA／macOS Metal）。｜https://aescripts.com/ae-clouds/
+AE Diff｜aescripts｜script｜workflow｜比較 After Effects 專案版本之間的差異：逐項列出合成、圖層與屬性的變更，檢視修改前後的值，並匯出易讀的變更報告。參考檔可存成可攜式的 .aediff.json 供日後比對，適合團隊交接、版本控管與確認外稿改了什麼；需 AE 2026 以上（Windows）。｜https://aescripts.com/ae-diff/
+AE DownVer｜aescripts｜script｜utility｜把較新版本的 After Effects 專案（.aep，2027 以上）降轉到舊版（最低 2021），可單一專案一鍵轉換或整批資料夾轉換，原檔保持不動。以可停駐的 ScriptUI 面板操作，適合把專案交給仍使用舊版 AE 的協作者。｜https://aescripts.com/ae-downver/
+AE Easy Render｜aescripts｜script｜render｜在 After Effects 面板中一鍵把合成裡的圖層送進算圖佇列：可每個圖層各輸出一個檔案，或把選取圖層合併成單一檔案，會自動建立暫存合成並保留 3D 攝影機與燈光。另可自訂交付檔名（前綴、後綴、日期與自動版號），並儲存常用算圖設定。｜https://aescripts.com/ae-easy-render/
+Again!｜aescripts｜script｜animation｜重複既有動畫的動作，但改用新的起始值：先做好一組關鍵影格動畫，再用 Again! 把同樣的動作套到其他起始位置或數值上，省去重複設定關鍵影格。提供可停駐的 ScriptUI 面板與無介面的 jsxbin，可設成快捷鍵或搭配 KBar 使用。｜https://aescripts.com/again/
+AI Labelling｜aescripts｜script｜utility｜為 AI 生成或修改的內容加上標示：可套用官方 EU 第 50 條徽章或自訂標籤，放在獨立圖層並於輸出時燒錄，母檔保持乾淨；也能寫入供 YouTube、Meta、TikTok 讀取的 IPTC 與 C2PA 中介資料，並附檢查與片段掃描功能。支援 Premiere Pro 與 After Effects。｜https://aescripts.com/ai-labelling/
+AI Point Tracker｜aescripts｜plugin｜tracking｜以 GPU 執行的 AI 點追蹤外掛：在畫面點選要追的點，或描述要追的人物，AI 會在模糊、遮擋或切鏡後仍持續追蹤同一位置／人物，並產生可作為父子關係的 Null。適合傳統追蹤容易飄掉的鏡頭、人物追蹤與多點追蹤；需 DirectX 12 或 Apple Silicon。｜https://aescripts.com/ai-point-tracker/
+AI Scorpion SFX｜aescripts｜script｜audio｜在 After Effects 與 Premiere Pro 面板內搜尋、試聽並把雲端音效庫的素材直接放上時間軸：可依情緒與分類找音效，一鍵匯入後自動快取 320 kbps 檔案並放在播放頭位置，音效庫持續更新。｜https://aescripts.com/ai-scorpion-sfx/
+AiBow Genkou｜aescripts｜plugin｜text｜在 After Effects 裡畫出日式原稿紙（原稿用紙）：可選直書或橫書，把你指定的文字圖層逐字排進格子裡，並以 Reveal 屬性從 0 到 100 做出逐格顯現動畫。適合日系字卡、稿紙風標題與日語教材動畫。｜https://aescripts.com/aibow-genkou/
+AiBow Grid｜aescripts｜plugin｜workflow｜把圖層到合成邊界之間的建構線「畫」成可留存的參考線：線條會隨圖層移動、縮放自動附著，並可用 Draw On 單一滑桿做畫線動畫，還能標出交叉點。適合版面設計、對齊展示與復古製圖感動畫。｜https://aescripts.com/aibow-grid/
+AiBow Impact Burst｜aescripts｜plugin｜stylize｜把動畫常見的 10 格「衝擊幀」做成單一 After Effects 特效：從線稿平面、六格三色調放射狀速度線、粉彩閃光到暗畫面一應俱全，按下 Gacha! 每次隨機生成新造型。適合戰鬥、打擊與標題爆點段落。｜https://aescripts.com/aibow-impact-burst/
+AiBow Ink｜aescripts｜plugin｜generate｜在 After Effects 內執行 GPU 流體模擬（Stable Fluids 加上渦度約束，CUDA 加速並可退回 CPU），讓墨水、煙霧與液體從文字、Logo、形狀或影片中長出來。流體會依實際圖層形狀變化，改字就跟著改，並內建轉場模式，適合片頭、標題動畫與轉場。｜https://aescripts.com/aibow-ink/
+AiBow Manga Koma｜aescripts｜script｜mograph｜以 ScriptUI 面板在 After Effects 裡建立真正的漫畫分鏡頁（コマ割り）：每次點擊產生六種版型，素材會依閱讀順序自動放進各分格，完稿後還能換版型而不中斷影片播放；另可一鍵製作分格顯現與動態漫畫運鏡。｜https://aescripts.com/aibow-manga-koma/
+AiBow Manga Toner｜aescripts｜plugin｜stylize｜在 After Effects 裡產生漫畫效果線、網點與排線：內建 27 種畫法（集中線、速度線、閃光、雨、網點、交叉排線等）與 89 組預設，是解析度無關的單一特效，會依主體位置保持中心點，適合漫畫風、動態漫畫與 PV 裝飾。｜https://aescripts.com/aibow-manga-toner/
+AlphaPaint｜aescripts｜plugin｜paint｜直接在 After Effects 的合成檢視器中、以非破壞方式繪製 Alpha 遮罩：筆畫可事後編輯、能反轉圖層，並以 CUDA GPU 加速（可退回 CPU），支援 8/16/32-bit 色彩。適合快速修補遮罩、製作手繪顯現效果與 rotoscope 輔助；目前僅支援 Windows。｜https://aescripts.com/alphapaint/
+Atlas｜aescripts｜script｜generate｜在 After Effects 內用免費開放資料建立真實地圖與資料動畫：任何國家、地區、地球或城鎮街道都能產生為原生圖層或單一圖片，另附原生特效 Atlas Particles 可即時畫出數千條路線、事件、軌跡與流量；面板也支援 AI 助手與 MCP 查詢。無需訂閱。｜https://aescripts.com/atlas/
+Atmos 3D Pro｜aescripts｜plugin｜3d｜把單張圖片變成 3D 擺動照片（wigglegram）：外掛會分析畫面深度、分離前景、主體與背景，自動產生真實的視差與景深效果，不需去背或手動繪製遮罩，也不用上傳雲端處理。適合商品照、人像與社群貼文的立體擺動效果。｜https://aescripts.com/atmos-3d-pro/
+Auto Pin｜aescripts｜plugin｜tracking｜自動追蹤圖層的 Alpha 邊界並把結果套用到 Adobe 標準 CC Power Pin：只需一次點擊就能把四角釘選到畫面中的物件上，無需設定追蹤點，也能從追蹤結果建立 Null。由 AEX 外掛負責分析、指令碼提供介面，專長是追蹤有清楚輪廓的圖層與螢幕內容，適合替換螢幕、海報或包裝上的設計。｜https://aescripts.com/auto-pin/
+Auto Variable Font｜aescripts｜script｜text｜可變字型（Variable Font）軸線動畫面板：讀取選取文字圖層字型的可用軸線後，自動產生關鍵影格動畫，提供正弦波、間隔、序列、鋸齒、階梯與音訊連結等 8 種動畫類型，可調最小／最大值、速度與頻率，免去手動拉關鍵影格。｜https://aescripts.com/auto-variable-font/
+AXO: Lottie Audit & Export for After Effects｜aescripts｜script｜workflow｜Lottie 與網頁動畫的審核、匯出與最佳化面板：從 AE 關鍵影格一路到播放器實際載入的檔案，提供匯出前檢查（audit）、匯出、最佳化與本機動畫庫管理，適合把動態設計交付給網頁或 App 團隊的工作流程。｜https://aescripts.com/axo/
+AXON｜aescripts｜plugin｜particles｜粒子設計與動畫外掛：以專屬的視覺化 Composer 建立結構化粒子系統、動態連線、立體文字與多種運動行為，適合抽象視覺、粒子結構、3D 網路與動態圖形；支援 GPU 加速算圖與多格算圖。｜https://aescripts.com/axon/
+Balloonify｜aescripts｜plugin｜stylize｜把文字、形狀與 Logo 變成充氣氣球：內建 12 種預設（金屬光、鋁箔、乳膠、數字氣球等），並可從 Effect Controls 調整充氣程度、皺褶與材質。原生特效外掛，支援多格算圖，適合標題、派對風字卡與可愛風包裝設計。｜https://aescripts.com/balloonify/
+Comic Vision｜aescripts｜plugin｜stylize｜把實拍畫面改畫成動態漫畫書的 GPU 外掛：以《蜘蛛人：穿越新宇宙》風格為基礎，透過 AI 主體偵測替人物加上墨線、網點、速度線與色版錯位，背景壓平成平塗色塊或印刷網點。1.1 版新增印刷風格（單色或雙色網點、奶油紙質與磨損邊、CMYK 網點與紙張邊框），適合 MV、預告與漫畫風短片。｜https://aescripts.com/comic-vision/
+Compose｜aescripts｜plugin｜composite｜把任一圖層直接合成到你目前的圖層上，不需要預先合成：可在合成中直接取用移動或變形中的來源圖層，也能用另一圖層控制遮罩與樣板（matte／stencil），並支援 8/16/32-bit、Smart Render 與 GPU 加速（Windows CUDA、Mac Metal）。適合把動畫來源即時疊回主畫面、避開預合成流程。｜https://aescripts.com/compose/
+Cosmic｜aescripts｜plugin｜generate｜把文字與形狀圖層變成電影感動態漸層：單一特效包含精選配色、細緻光暈、光學擴散（可設對焦半徑，半徑外逐漸柔化）與底片顆粒，還能加上深度與曲面讓色帶隆起；只要關鍵影格動一個角度就能做出無縫循環。AE 內以 Metal／CUDA 加速（可退回 CPU），適合標題、Logo 與包裝動態。｜https://aescripts.com/cosmic/
+Crucible｜aescripts｜plugin｜generate｜在 After Effects 內即時模擬並算圖 3D 體積煙霧與火焰：GPU 運算且沒有邊界域限制，煙霧可從任何圖層、預合成或影片發射，並透過圖層顏色與動態帶入煙流；支援粒子驅動氣體、爆炸與衝擊波、火焰舔舐與煙灰。授權內含 Crucible Render 可重新打光 VDB；需 NVIDIA RTX 20 系列以上，僅支援 Windows。｜https://aescripts.com/crucible/
+Diorama 3D｜aescripts｜plugin｜3d｜在 After Effects 內即時操作的 3D 視窗外掛：可環繞、平移與縮放合成場景（播放時也能動），用 gizmo 移動圖層、攝影機和燈光，執行剛體物理、力場、3D 運動路徑與點雲排列；所有編輯都會寫回標準圖層與關鍵影格，支援 AE 2025（25.6）以上，需 Classic 3D 或 Advanced 3D 算圖器。｜https://aescripts.com/diorama-3d/
+Disintegration Pro｜aescripts｜plugin｜particles｜GPU 加速的 2.5D 粒子崩解外掛：以風、重力、阻力與亂流等粒子物理讓圖層或影片碎成粒子，可用遮罩作為路徑導引粒子流向、自訂粒子貼圖，並有爆炸模式一鍵加強衝擊；支援 32bpc，適合英雄化灰、物件碎裂與標題消散特效。｜https://aescripts.com/disintegration-pro/
+DreamGlare｜aescripts｜plugin｜flare｜讓彩虹光暈從畫面自身高光長出、並環繞主體邊緣的單一特效：結合光譜光暈（halation）、多階彩虹光環、稜鏡條紋、只出現在受光處的光譜邊緣、邊緣提起與眼神光束等六種引擎，可混合並一次合成，做出有物理感的色散與鏡頭耀光，不需預合成，AE 與 Premiere 皆可用。｜https://aescripts.com/dreamglare/
+Dropical｜aescripts｜plugin｜texture｜在 After Effects 模擬玻璃上的真實水氣：蒸氣、凝結、滑落的水滴與水痕，每一滴水都會折射你自己的畫面；可用遮罩擦去水氣、以風力吹動水痕，或把文字變成水。以 Metal（macOS）與 CUDA（Windows）GPU 加速，無支援 GPU 時退回 CPU，適合雨天窗景、鏡頭水珠與懸疑氛圍。｜https://aescripts.com/dropical/
+Ether｜aescripts｜plugin｜light｜原生 C++ GPU 外掛，在 2D 實色層上算圖 3D 體積光束、電漿絲與亂流光場：可維持 2D 或啟用 3D 攝影機鎖定到 AE 的 3D 空間，具多層 fractal 亂流、流向速度、單色／雙色／克氏色溫分級與 32-bit 線性衰減，支援即時預覽與多格算圖；目前僅支援 Windows（Mac 版開發中）。｜https://aescripts.com/ether/
+Falloff｜aescripts｜plugin｜blur｜可變半徑的模糊外掛：以遮罩、遮罩圖層、圖層亮度／Alpha 或邊緣距離逐像素決定模糊半徑，做出焦點、霧氣與景深自然漸變，並在線性光下運算讓高光自然綻放；內含 Gaussian、Box、Directional、Radial、Field 五種模糊、自訂衰減曲線、三種雜訊與沿路徑模糊，原生 C++ 支援 8/16/32-bit，GPU 加速。｜https://aescripts.com/falloff/
+Glassary｜aescripts｜plugin｜distort｜從任何形狀製作可自訂玻璃效果的外掛，附直覺操作面板：可即時控制折射、霧面（Frost）、染色、內部雜訊、打光與陰影，並支援預合成與 3D 圖層，能直接套用在 3D 層上保留深度與透視，適合玻璃 UI、按鈕、霧面卡片與立體玻璃字。｜https://aescripts.com/glassary/
+GrainForge｜aescripts｜plugin｜film｜精準複製原始素材顆粒並套到乾淨合成上的外掛：分析原始素材與去顆粒版本後重建其顆粒特性，提供四種時空品質設定與兩種輸出（直接回套或單獨輸出顆粒層），可隨機重排顆粒並存成 .gfp 設定檔；GPU 優先運算、支援 8/16/32-bit，僅支援 Windows（AE 2024 以上）。｜https://aescripts.com/grainforge/
+KO LaneStroke｜aescripts｜plugin｜generate｜以原生外掛把路徑、遮罩或文字轉成整束向量車道線：每條線是原路徑的偏移版本而非複製位移，轉角尖銳、交叉乾淨；在文字圖層上每個字母都成為即時路徑，可設 Variation 讓每條線在時間、粗細、顏色與不透明度上產生差異，並用 Deform 加入波浪或雜訊、Resample 變成閃電或像素線，適合 HUD、電路板與地鐵圖動畫。也有免費 Basic 版。｜https://aescripts.com/ko-lanestroke/
+LightWrap｜aescripts｜plugin｜composite｜不用預合成就做出經典光線環繞（light wrap）：直接選一個背景圖層，把它的光與顏色包到前景邊緣，前景可自由移動、縮放與做動畫，也能用於 3D 圖層、文字與形狀層；內含選用光暈、方向閘門（gating）與背景先分級等控制，解析度無關、GPU 加速並支援 8/16/32-bit 與 Smart Render。｜https://aescripts.com/lightwrap/
+Marbling｜aescripts｜plugin｜distort｜讓圖層像水面上的顏料般流動的 2D 流體模擬外掛：可用圖層作為 Fluid Map 當水路障礙（黑色讓水靜止，移動物體推開顏料）、以 Curl Noise／Popping Swirls／Auto Stir 攪拌亂流、放置 Mixer 局部混合，或沿 Flow Path 導引畫面；可直接推、攪或引導影片、照片、文字與形狀，適合大理石紋、流體轉場與抽象動態背景。｜https://aescripts.com/marbling/
+MO3D｜aescripts｜plugin｜3d｜在 After Effects 內執行的光線追蹤 3D 算圖外掛：由文字、形狀層與遮罩建立 3D，也能匯入 FBX、glTF、USD 與 OBJ 模型（含動畫），用 HDRI 與自身燈光照明、透過合成攝影機算圖，具材質、玻璃色散、薄膜、位移、變形器、複製器與算圖通道；1.1 版加入場景時間軸、區域光與 157 種材質，可先在 Scene Setup 預覽動畫。｜https://aescripts.com/mo3d/
+Physic3D｜aescripts｜script｜physics｜After Effects 的真實 3D 物理模擬器：以形狀、3D 文字、260 種現成模型（1.3 版增至 340 種）或自己的圖層建立場景，在面板中即時播放掉落、撞擊、搖擺、破碎與布料模擬，加上力場、關節、鏈條、發射器與現成組件（布偶、汽車、骨牌），滿意後一鍵烘焙成原生 AE 3D 圖層與關鍵影格。｜https://aescripts.com/physic3d/
+proRadiance｜aescripts｜plugin｜light｜把 Radiance Cascades 的 2D 全域照明帶進 After Effects：套在調整圖層上，讓畫面中明亮的像素實際照亮周圍、投射柔和陰影與間接光，以階層式探針系統捕捉間接照明，不需傳統光線追蹤的雜訊與去噪；可調強度、發光門檻等參數，適合 2D 動畫氛圍光、霓虹與室內光影。｜https://aescripts.com/proradiance/
+SUMI｜aescripts｜plugin｜generate｜原生 C++ 特效外掛，模擬墨水在紙纖維間擴散的過程：以逐格、確定性的方式在 washi、水彩紙與 kent 紙模型上運行，纖維尺度、強度與吸水性皆可調；任何圖層都能作為紙張紋理（亮度視為吸收度），邊緣會聚集顏料、水先於墨擴散，墨色不限黑色，適合水墨字、和風片頭與書法動畫。｜https://aescripts.com/sumi/
+TextGrad｜aescripts｜plugin｜text｜Plugin Everything 的程式化逐字漸層外掛：直接套在文字層上，不必把字拆成多層，就能替每個字元加上線性、放射或圓錐漸層，可選 HSL、Oklab 或 RGB 混色，並逐字、逐詞或逐行錯開動畫；支援可變字型與 AE 2026 的可變字型動畫器，也能疊加多個實例做出遮罩顯現與轉場，32bpc、支援多格算圖。｜https://aescripts.com/textgrad/
+Keypose｜aescripts｜script｜tracking｜在 After Effects 擴充面板中操作的自動人體與關節追蹤工具：點擊畫面中的人物後，即可追蹤並產生頭、手、腳等最多 27 個點的關鍵影格 Null，不必畫遮罩或設追蹤點；1.1 版新增骨架繪製、攝影機鎖定與更細的攝影機平滑控制及關鍵影格精簡，適合把圖形、特效黏在舞者身上或讓鏡頭跟著人物移動。需 AE 2023 以上。｜https://aescripts.com/keypose/
+NeuRenamer｜aescripts｜plugin｜utility｜以本機執行的 AI 視覺模型替圖層改名的原生 C++ 外掛：在畫面中讀取每個圖層、專案項目或形狀層群組的內容，給予乾淨的名稱並在註解寫上一行描述，離線推論不上傳任何資料；適合整理他人交付的專案與數百層的複雜合成，讓時間軸一看就懂。｜https://aescripts.com/neurenamer/
+Composure｜aescripts｜script｜workflow｜安全區與構圖格線面板：選擇平台（Instagram、TikTok、YouTube、LinkedIn、Pinterest、X）與格式後，在合成中一鍵畫出該平台介面會遮蓋的區域與安全區，並以半透明遮罩標示；另附十種構圖格線（三分法、黃金比例、黃金螺旋等），可隨時開關。同一面板支援 After Effects、Premiere Pro、Photoshop 與 Illustrator，介面內建九種語言。｜https://aescripts.com/composure/
+CompResizer｜aescripts｜script｜workflow｜一鍵把 After Effects 合成重新框成任何長寬比（9:16、1:1、4:5、16:9、4K UHD、720p 或自訂尺寸）的面板：每個圖層會自動重新定位與縮放以填滿新畫面，可選 Fill、Fit 或 Stretch，不需設定響應式骨架、重新建構或烘焙預合成，也能處理幾個月前做的舊專案，適合把橫式作品快速改成直式社群版本。｜https://aescripts.com/compresizer/
+EasyBatch｜aescripts｜script｜render｜用 Excel 或 Google Sheets 資料自動產出版本的 AE 擴充面板：把要變動的屬性加入 Essential Graphics 後，EasyBatch 會把它們當成欄位，每一列資料就是一個版本，可在面板內直接預覽與編輯文字，再一次批次輸出所有交付檔案，不必複製合成或手動逐版改字算圖，適合 Banner、社群圖卡與標題模板量產。｜https://aescripts.com/easybatch/
+Group Therapy｜aescripts｜plugin｜workflow｜在時間軸內直接建立圖層資料夾與群組的原生外掛：用 Cmd/Ctrl+G 把任意圖層群組起來，像預合成般管理卻不裁切、不中斷表達式與父子關係、圖層仍留在同一時間軸可直接編輯，可整組縮放、取消群組、拖放進出群組，並支援群組特效、動畫與追蹤遮罩；不需另開面板，完全整合在時間軸。｜https://aescripts.com/group-therapy/
+Handoff Pro｜aescripts｜script｜workflow｜自動烘焙與替換的專案交付面板：可批次算圖符合條件的圖層並把結果放回合成、依類型上色與整理時間軸、把專案面板整理成具名資料夾，最後收集專案與素材供交付；Quick Handoff 會在專案副本中一次跑完整理、烘焙與收集流程，完成後重新開啟原專案，適合把複雜動效交給他人接手或封存。需 AE 2026 以上。｜https://aescripts.com/handoff-pro/
+Hotkey Studio｜aescripts｜script｜utility｜After Effects 快捷鍵編輯面板：以可視化鍵盤顯示每個按鍵的圖示、名稱與顏色，點鍵選指令即可重新綁定，連內建編輯器鎖住的 A、P、R、S、T 等鍵也能改；還能將腳本、動畫預設、特效與選單項目綁到按鍵上，並一鍵檢查未指派、被改動與衝突的快捷鍵，直接寫入 AE 自己的快捷鍵檔，維持與內建編輯器互通。｜https://aescripts.com/hotkey-studio/
+Iridea｜aescripts｜script｜color｜After Effects 的快速色彩工作流程面板：依選取圖層、屬性與巢狀合成自動調整介面，直接控制填色、邊線、不透明度、圓角、線寬與特效顏色；Shift+拖曳可同時調整多個顏色，Shift+點擊移除或還原填色與邊線，Ctrl+點擊加入關鍵影格，適合形狀層與 UI 動畫的配色調整，省去在多層群組裡翻找。｜https://aescripts.com/iridea/
+Keyframe Foley｜aescripts｜script｜audio｜把 After Effects 關鍵影格自動轉成逐格對拍音效的 ScriptUI 面板：分析合成中的關鍵影格與打字動畫，替彈跳、呼嘯、撞擊與敲鍵等動作放入對應音效，內含 94 個免版稅音效並可載入自己的音效庫；動畫改版後可重新分析再產生新的音效層，也能細修每個提示點，適合標題動畫、UI 動效與打字機字卡。｜https://aescripts.com/keyframe-foley/
+Motion Butter｜aescripts｜script｜animation｜讓動畫更有生命力的曲線面板：Analyzer 會逐段診斷每段動作的距離、時間與速度，指出問題並一鍵修正；Ease 提供 37 種曲線，依每段動作的長度、距離與速度自動套用；Principles 則在原有關鍵影格內加入擠壓、預備動作、跟隨與過衝。關鍵影格位置不會被移動，適合 UI、Logo、文字與角色動畫。｜https://aescripts.com/motion-butter/
+overdrive｜aescripts｜script｜workflow｜會自己持續播放的 After Effects 預覽面板：把合成放進面板後會自動播放，之後每次編輯都自動重播更新，省去反覆按空白鍵等預覽；可釘選主合成，進入預合成修改時仍同步看到主合成成果，也能鎖定畫面停在某一格編輯，點擊畫面即可把 AE 時間指示器跳到該格。需 AE 2025 以上。｜https://aescripts.com/overdrive/
+Typeverb｜aescripts｜script｜text｜以面板快速製作標題動畫並寫成真正關鍵影格的文字動畫擴充功能：挑選動畫預設後可調整方向、距離、字元／詞／行、時間與順序，並疊加模糊、彈出、發光或關鍵字標示，即時預覽後按 Apply 就會產生 AE 原生關鍵影格（動畫器、範圍選擇器），沒有外掛也能開啟算圖；同一面板與授權也支援 Premiere Pro，介面內建九種語言。｜https://aescripts.com/typeverb/
+WebMotion｜aescripts｜script｜workflow｜把網頁變成可編輯 After Effects 合成的面板：透過 Chrome 擷取網頁（含手機版與 16:9 模式），在 AE 裡重建為具名的圖層、文字、形狀與圖片，不用截圖後重畫 UI；1.2 版新增 Image to Layers（在本機把 UI 截圖拆成可編輯文字、形狀與線條）與區域擷取，適合網頁介面動畫、產品展示與 App 宣傳。｜https://aescripts.com/webmotion/
+Wedge｜aescripts｜script｜workflow｜會依目前選取內容變化的徑向選單：在游標旁彈出圓環，只顯示與選取物件相關的工具（圖層、關鍵影格、緩動曲線、特效、預設、骨架等 300 多項），用一個快捷鍵即可叫出；也能把慣用的特效、選單指令或自己的 .jsx 腳本加進圓環，適合想減少翻找選單與記憶快捷鍵的使用者。｜https://aescripts.com/wedge/
 Japanese-effect-search｜BOOTH｜script｜workflow｜以日文、英文、平假名與片假名混合搜尋並直接套用 AE 效果、預設或執行腳本、擴充功能與常用命令，另含收藏、連續套用與隱藏舊效果選項，適合日文介面和輸入法工作流程。｜https://booth.pm/ja/items/7695646
 Layer Chicken｜BOOTH｜script｜workflow｜替已匯入 AE 的分層 Photoshop／Illustrator 文件找回後續在原檔新增的圖層，免去重新匯入整份 PSD／AI 再刪除多餘內容，適合設計稿反覆改版與補圖層的動態製作。｜https://booth.pm/ja/items/2728552
 SHIG Project Starter｜BOOTH｜script｜workflow｜依專案名、解析度、FPS、初始片長與色彩深度建立 MV 製作資料夾及 00_MAIN／00_RENDER 合成，並可把兩個合成、工作區和主合成圖層同步延長到 WAV 音樂長度，適合歌曲 MV 開案與統一專案結構。｜https://booth.pm/ja/items/8625638
@@ -1409,6 +1469,43 @@ Shippo trim null｜BOOTH｜script｜rigging｜偵測形狀路徑上的修剪路�
 Projecton｜BOOTH｜script｜workflow｜一鍵把專案面板內的合成、圖片、影片、音訊與色塊等項目，依副檔名與類型自動分類到 11 個資料夾，支援自訂資料夾名稱與副檔名規則、MainComp 標記與批次復原，適合大型專案的素材整理。｜https://booth.pm/ja/items/8016864
 SwayMate｜BOOTH｜plugin｜animation｜用表達式自動生成不重複的風吹搖擺動畫，從根部到尖端有延遲彎曲與陣風效果，適合樹葉、頭髮、旗幟等隨風擺動素材。｜https://booth.pm/ja/items/8603133
 Mask_mitameissyo_copype｜BOOTH｜script｜utility｜在不同大小或位置的圖層間複製貼上遮罩路徑時，自動保持原本的視覺外觀，避免直接貼上造成的錯位。｜https://booth.pm/ja/items/5892231
+BPM Grid｜BOOTH｜script｜workflow｜在 AE 時間軸上疊出 BPM 拍點與小節線的指令碼，對照音樂節奏擺放圖層與關鍵影格，適合歌詞、剪輯點與節奏感動畫對拍。｜https://booth.pm/ja/items/9512904
+AK TelopKit｜BOOTH｜script｜text｜把描邊、陰影、網點、材質、漸層、內陰影、填色與斜角等文字裝飾存成「卡片」，一個按鈕就能套用到其他文字圖層，內建 9 種裝飾效果與範例卡片，適合快速製作一致風格的日文綜藝字卡、標題與字幕。β 版免費。｜https://booth.pm/ja/items/9503567
+Dispiece｜BOOTH｜plugin｜mograph｜把圖層自動切成大小不一的碎片，每片隨機放大縮小並以固定節奏切換排列形成循環的拼貼動畫，可限定範圍並對碎片疊加馬賽克、網點、模糊或反轉等效果，適合 MV 副歌與轉場的破格分割感。｜https://booth.pm/ja/items/9484957
+Rift Comic｜BOOTH｜plugin｜stylize｜結合網點、斜線與 RGB 色偏移，做出漫畫印刷錯位風的 glitch 效果，可單獨套用於形狀、文字、Logo 或透過調整圖層整片處理，適合 MV 拍點切換與標題的漫畫感破壞效果。目前僅適用 Apple 晶片 Mac。｜https://booth.pm/ja/items/9404781
+MojiSizeShuffle｜BOOTH｜script｜text｜選取文字圖層後一鍵依詞性自動分配大、中、小字級並可疊加逐字角度，讓日文歌詞與標題有彈跳的節奏感；可調整崩壞程度、字距補正與強調字詞，並以文字動畫器輸出方便後續加關鍵影格，適合歌詞字幕、MV 與社群短片。｜https://booth.pm/ja/items/9271391
+This is Stroke｜BOOTH｜plugin｜edge｜提供外框、內框、虛線、光暈、網點描邊與長陰影等多種樣式的原生外掛，具孔洞處理、文字間隙自動填補、最多 16 色漸層與獨立長陰影，適合文字、形狀與 Logo 的描邊設計（同頁亦附 This is Gradient 外掛）。｜https://booth.pm/ja/items/9210751
+Beamscan｜BOOTH｜plugin｜glow｜把圖層輪廓抽成電子束輝線，加上螢光體光暈、白熱核心與閃爍，一個效果就能做出向量掃描螢幕、向量顯示器或示波器畫面，適合復古 CRT、科幻介面與 MV 視覺。｜https://booth.pm/ja/items/9116943
+TYPESHIT｜BOOTH｜script｜text｜把 MV 歌詞動畫常見的 17 種文字工作整合到單一面板，包含文字分割與大小調整、自動產生羅馬拼音字幕、逐字進場動畫、原稿用紙格線、中華風直排、裝飾與圖樣背景等，適合快速製作日文歌詞 MV 與字幕動畫。β 版免費。｜https://booth.pm/ja/items/9101502
+Kamera｜BOOTH｜plugin｜3d｜用 WASD 與滑鼠像玩遊戲般自由駕駛 AE 的 3D 相機，並把飛行過程即時錄成關鍵影格，也能用 Look at 對準目標或用 Move 模式直接調整圖層位置、縮放與旋轉，適合快速製作運鏡與空間遊走動畫。Windows 限定、需 AE 2025 以上。｜https://booth.pm/ja/items/9089250
+Palf Orime｜BOOTH｜plugin｜distort｜沿著最多 5 條山折與谷折線把圖層折成紙張般的立體造型，可設定折線位置角度與背面材質，適合製作帶狀、摺頁、紙雕感包裝與圖層轉場。支援日、簡中、韓、英文。｜https://booth.pm/ja/items/9059119
+EasyGradient｜BOOTH｜script｜generate｜一鍵建立沿路徑分佈的漸層，Path 模式會跟隨曲線與 Trim Paths 變化，另有流動的 Fluid 與基本 Basic 兩種模式，適合線條描邊、邊框與動態背景的漸層上色。｜https://booth.pm/ja/items/9059082
+HL_Physics｜BOOTH｜plugin｜physics｜在 AE 中提供簡易物理運算的外掛，讓圖層做出自然落下、彈跳與碰撞等動作，不必手動推算關鍵影格；官方提供帶紅叉的免費樣本版可先試用。僅支援 Windows。｜https://booth.pm/ja/items/9056786
+ViVi hair｜BOOTH｜plugin｜rigging｜自動分析分好圖層的頭髮插畫，辨識髮根、髮尾與分岔並配置節點，不用一針一針打 Puppet Pin 就能替角色加上循環的頭髮搖擺，可調週期、延遲與方向，適合 MV、角色站立圖與動畫。支援 Windows 與 macOS（AE 2025／2026）。｜https://booth.pm/ja/items/9038133
+Restro｜BOOTH｜plugin｜draw｜從文字或圖形輪廓推估筆畫，把字拆成一筆一畫可獨立編輯的形狀圖層，可用於逐筆浮現的文字演出、書法動畫與筆畫分離的動態圖像；另有 Merge 合併與 Refine 再分解。｜https://booth.pm/ja/items/9029239
+AK Pet｜BOOTH｜script｜utility｜在 AE 與 Premiere 時間軸上加入會跟著播放頭移動、clip 停用時還會掉下來的夥伴，同時內建番茄鐘與逐案工時自動記錄；同梱免費版 AK Focus 可單獨使用計時器。適合需要專注節奏與工時紀錄的創作者。｜https://booth.pm/ja/items/9027552
+Yama 3D Stroke｜BOOTH｜plugin｜draw｜把畫好的路徑或遮罩轉成可在 3D 空間任意移動、旋轉與編輯的立體筆畫，能貼上材質、漸層、粒子、重複器與光暈，也能在合成視窗直接編輯頂點與建立 3D Null 骨架，適合做出有景深的流線、光軌與空間線條動畫。｜https://booth.pm/ja/items/9008300
+Simple Loop｜BOOTH｜script｜animation｜讓素材或關鍵影格依原始長度、指定 BPM 或拍數重複循環的 AE 脚本，選好對象就能快速拉出整段對拍循環，適合背景素材、動態圖形與音樂性動畫。｜https://booth.pm/ja/items/8996770
+LUMA Color｜BOOTH｜plugin｜color｜內含 31 種效果的調色與膠片風格套件，涵蓋色彩分級工具與 VHS 錄影帶質感，並與 AE 專案的色彩設定（sRGB／Rec.709 等）連動，適合在 AE 內完成風格化調色、底片質感與復古影像處理。｜https://booth.pm/ja/items/8949707
+Syndromee Cloudy｜BOOTH｜plugin｜generate｜把文字、形狀或帶透明度的素材變成雲朵，可切換寫實立體雲或繪畫風雲朵，調整雲塊形狀與打光，並將雲逐漸形成的過程做成動畫，適合標題、片頭與奇幻場景的雲霧效果。支援 Windows 與 Apple Silicon Mac，可用 CUDA／Metal 或 CPU 算圖。｜https://booth.pm/ja/items/8944668
+Orbit Arrange｜BOOTH｜script｜mograph｜把選取的圖層排成圓形，只要旋轉中心 Null 或路徑就能做出環繞與公轉動畫，支援 2D／3D 圖層、頭像固定朝向與向外／向內朝向，適合圓形選單、旋轉輪盤與 Logo 環繞排列。｜https://booth.pm/ja/items/8943542
+Efecs AnimeShadow｜BOOTH｜plugin｜stylize｜替動畫與漫畫風格插畫即時加上賽璐璐陰影、打光、輪廓光與網點，能與 AE 燈光連動並跟著角色動畫變化，也支援海報化與平滑控制，適合讓 2D 插畫角色融入有光影的場景。目前僅支援 Windows。｜https://booth.pm/ja/items/8930984
+NGS_LightLeakerFX｜BOOTH｜plugin｜light｜不必另外準備漏光素材，直接從 9 種風格挑選並調整光線顏色、形狀、位置與動態，最多可疊加 4 個光源，也能只輸出透明背景的純光層，適合 MV、底片感調色與轉場氛圍。｜https://booth.pm/ja/items/8893716
+Takayu Particle｜BOOTH｜plugin｜particles｜從專用面板調整粒子發生量、速度、大小、顏色與形狀，支援預設保存與影片／靜態圖算圖，並能在 AE 與 Unity 之間互相匯入匯出粒子，適合遊戲特效製作與跨軟體特效協作。完整版另附 100 個可編輯 AEP。｜https://booth.pm/ja/items/8880864
+PINOKIO｜BOOTH｜plugin｜rigging｜自動分析單一圖層的頭部插畫並建立骨架，用圓形控制器調整臉的朝向與傾斜就能做出自然的首振り動畫，頭髮、帽子等周圍部件會跟著變形，支援關鍵影格與表達式。適合 AMV 與角色影片，不需複雜拆圖。｜https://booth.pm/ja/items/8876659
+AW_Color｜BOOTH｜plugin｜color｜在單一畫面上開啟調色編輯器，疊加多種效果打造喜歡的風格後按 Apply，整組調色就會收斂成一條可像一般效果般加關鍵影格的外掛，適合在 AE 內快速建立與動畫化調色風格。BOOTH 願望清單累積 457。｜https://booth.pm/ja/items/8876077
+StyleEdit｜BOOTH｜plugin｜stylize｜讀入 Photoshop 的 .asl 圖層樣式並套用到 AE 的形狀圖層、文字或 PNG 圖層，可縮放樣式、改文字與自動備份，讓縮圖與標題在 AE 內就能做出陰影、斜角、光澤等 Photoshop 風格。需同時安裝 aex 與 zxp，目前對應 AE 2026 Windows。｜https://booth.pm/ja/items/8849455
+sim_LayerSwitch｜BOOTH｜plugin｜utility｜套用在預合成圖層上，透過效果控制項直接切換顯示其中的哪一層，方便管理角色表情、服裝、嘴型與動畫差分，不必為每種狀態複製整份預合成。｜https://booth.pm/ja/items/8844749
+PartForge Core｜BOOTH｜script｜rigging｜在 AE 面板內用本機 GPU 把一張插畫拆成頭髮、臉、眼睛、嘴巴、身體等圖層，自動完成父子連結與關節錨點設定後直接排進合成，適合想做角色動畫卻不想手動拆圖的人。需 Windows 11、AE 2025、NVIDIA 顯卡（VRAM 8GB 以上）。｜https://booth.pm/ja/items/8807917
+EasyHair｜BOOTH｜script｜rigging｜打好 Puppet Pin 後一鍵替頭髮加上搖擺動畫，提供單毛束與整張頭髮合併的 Single／Multi 兩種模式，以及輕柔、標準、強風三種預設，可調幅度、速度、延遲與個體差，並能複製參數到其他髮束，適合角色插畫動畫。｜https://booth.pm/ja/items/8774404
+字面ヨシ！｜BOOTH｜script｜text｜一鍵調整日文文字的字面：縮小平假名、收緊字間、修掉引號括號前後的多餘空隙並讓半角數字融入和文，選取多個文字圖層後按「全部ヨシ！」即可批次處理，可還原原始狀態，適合大量日文字幕與標題的排版微調。｜https://booth.pm/ja/items/8764528
+Z CONVENI｜BOOTH｜script｜workflow｜像便利商店一樣什麼都賣的 AE 面板，主分頁塞滿 50 個常用一鍵按鈕：對齊錨點、自動轉形狀、上下反轉、切分圖層、暫時關閉效果、自動尺寸補正、凍結影格、自動裁切、自動曲線、整理專案與預先算圖等，適合想大幅減少重複操作的工作流。｜https://booth.pm/ja/items/8745317
+VHS Simulator｜BOOTH｜plugin｜film｜模擬 VHS 錄影帶的畫質劣化，重現家用攝影機的解析感、色滲、暗部雜訊、色偏、掉磁、追蹤失準與底部雜訊，也能疊加掃描線與螢幕弧度等 CRT 顯示特徵，內建 6 組預設與輕量預覽。適合復古 MV 與懷舊影像。目前僅支援 Windows（AE 2025／2026）。｜https://booth.pm/ja/items/8738295
+Kuroto_Fontview｜BOOTH｜script｜text｜在 AE 面板內以實際字型檔即時預覽字體，可切換預覽文字與大小，點選就套用到選取的文字圖層（也支援多層一次套用），並能篩選 Adobe Fonts 與系統字型、依名稱或最近使用排序，適合日文與英文混排時快速挑字。｜https://booth.pm/ja/items/8736840
+A_Kaca(Glass)｜BOOTH｜plugin｜particles｜以 3D 粒子系統做出玻璃碎片飛散或泡泡等效果，可設定碎片數、形狀、折射、陰影焦散、景深與動態模糊，支援 CPU 與 CUDA，適合標題破裂、MV 碎片與夢幻泡泡場景。｜https://booth.pm/ja/items/9261787
+A_Shine｜BOOTH｜plugin｜light｜從圖層亮部向四周拉出放射狀光芒並可自訂多色漸層，能調整光線長度、隨機度、亮度提升與閾值柔化，適合陽光、窗光、金屬高光與標題光輝。｜https://booth.pm/ja/items/8924012
+A_Rain｜BOOTH｜plugin｜generate｜生成 3D 雨絲與玻璃上的水滴，並可依圖層來源與法線貼圖產生濺起的水花，具備景深、遮蔽與運動控制，適合雨景合成、窗上雨滴與情緒場景。｜https://booth.pm/ja/items/8866869
+A_NormalMap｜BOOTH｜plugin｜generate｜從 2D 圖片的高度與明暗產生法線貼圖與斜角立體感，並能用內建燈光重新打光或產生環境補光，讓平面插畫與素材多出可調光的立體質感，適合角色立繪與標題的假 3D 光影。｜https://booth.pm/ja/items/8833332
 Glow｜AE內建｜builtin｜glow｜AE內建輝光，讓亮部往外柔和擴散。品質普通、容易死白，講究時用 Deep Glow / Optical Glow。｜https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/stylize-effects.html
 CC Light Rays｜AE內建｜builtin｜light｜從指定一點放射出光線，快速做上帝光、掃光、能量放射。｜https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/generate-effects.html
 CC Light Sweep｜AE內建｜builtin｜light｜一道光從文字/Logo表面掃過，做金屬反光或標題強調。｜https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/generate-effects.html
