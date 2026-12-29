@@ -263,6 +263,7 @@ def main() -> None:
     shell = [
         "./", "index.html", "i18n.js", "assets/styles.css", "assets/app.js", "assets/sort.js", "assets/search.js",
         "assets/state.js", "assets/favorites.js", "assets/render.js", "assets/pwa.js", "assets/icon.svg",
+        "assets/art.js",
         "manifest.webmanifest", "service-worker.js",
         "curation/popularity.json", "curation/localization.json", "curation/search.json", "curation/search-aliases.ja.json",
     ]

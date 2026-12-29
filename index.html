@@ -14,40 +14,62 @@
 <body>
   <a class="skip" href="#results">跳到搜尋結果</a>
 
-  <div class="mobile-searchbar" aria-label="行動版搜尋">
-    <div class="mobileSearchWrap">
-      <input id="mq" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="mobileSuggestions" aria-expanded="false">
-      <button id="clearMq" type="button" hidden aria-label="清除搜尋">×</button>
-      <div id="mobileSuggestions" class="suggestions" role="listbox" hidden></div>
-    </div>
-    <button id="mobileFilterToggle" class="mobile-filter-toggle" type="button">篩選</button>
-  </div>
-
+  <aside class="rail">
+      <a id="siteTitle" href="./"><img src="assets/icon.svg" alt="" width="35" height="35">AE Effects DB</a>
+      <nav id="library">
+        <button id="explore" type="button" data-clear-all="1"></button>
+        <div id="favoritesNav">
+          <button id="favBtn" type="button" aria-pressed="false"></button>
+          <button id="favManageBtn" type="button"></button>
+        </div>
+        <button id="recentBtn" type="button" aria-haspopup="dialog"></button>
+      </nav>
+      <section class="categories" aria-labelledby="categoryHeading">
+        <h2 id="categoryHeading"></h2>
+        <input type="search" id="findCategory" autocomplete="off">
+        <div id="quickCategories"></div>
+        <p id="noCategory" hidden></p>
+      </section>
+  </aside>
   <header>
-    <div class="wrap">
-      <div class="headrow">
-        <div>
-          <h1 class="sitetitle"><a id="siteTitle" href="./">🎬 AE 特效資料庫</a></h1>
-          <div id="siteSubtitle" class="sub">描述想要的畫面，找出合適的 AE 工具</div>
-        </div>
-        <div id="languageSwitch" class="langswitch" role="group" aria-label="Language">
-          <button type="button" data-lang="zh" aria-pressed="true">繁中</button>
-          <button type="button" data-lang="en" aria-pressed="false">English</button>
-          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-        </div>
+    <div class="wrap headrow">
+      <div class="heading"><h1 id="headline">AE 特效資料庫</h1>
+        <p id="siteSubtitle"></p></div>
+      <div id="assist"><button id="aiBtn" type="button"></button></div>
+      <div id="languageSwitch" class="langswitch" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">繁中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
       </div>
-
-      <div class="searchbox">
-        <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
-        <button id="clearQ" type="button" hidden aria-label="清除搜尋">×</button>
-        <div id="suggestions" class="suggestions" role="listbox" hidden></div>
-      </div>
-
-      <div id="hintBox" class="hints"></div>
+      <a class="repo" href="https://github.com/xup61069/ae-effects-db" aria-label="GitHub">
+        <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.54.74.54 1.49v2.18c0 .21.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
+      </a>
     </div>
   </header>
 
-  <div class="wrap layout">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap">
+      <div class="searchbox">
+        <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clearQ" type="button" hidden aria-label="清除搜尋">×</button>
+        <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+      </div>
+      <div class="mobile-searchbar">
+        <div class="mobileSearchWrap">
+          <input id="mq" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="mobileSuggestions" aria-expanded="false">
+          <button id="clearMq" type="button" hidden aria-label="清除搜尋">×</button>
+          <div id="mobileSuggestions" class="suggestions" role="listbox" hidden></div>
+        </div>
+        <button id="mobileFilterToggle" type="button">篩選</button>
+      </div>
+      <div id="hintBox" class="hints"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div id="count" class="count" aria-live="polite"></div>
     <dialog id="filterDialog" class="filterdialog" open aria-labelledby="filterDialogTitle">
       <div class="filterhead">
         <h2 id="filterDialogTitle">篩選</h2>
@@ -66,6 +88,7 @@
           <button id="kindBtn" type="button" aria-expanded="false" aria-controls="kindPanel">型態 ▾</button>
           <div id="kindPanel" class="catpanel" hidden></div>
         </div>
+        <div class="sort-wrap"><span id="sortLabel" aria-hidden="true"></span>
         <select id="sort" aria-label="排序方式">
           <option value="latest">最新</option>
           <option value="popular">精選熱門</option>
@@ -73,20 +96,29 @@
           <option value="name">名稱 A–Z</option>
           <option value="category">分類</option>
           <option value="source">來源</option>
-        </select>
-        <button id="favBtn" type="button" aria-pressed="false">☆ 只看收藏</button>
-        <button id="favManageBtn" type="button">收藏管理</button>
-        <button id="aiBtn" type="button">問AI</button>
+        </select></div>
       </div>
-      <div id="kindLegend" class="kindlegend" aria-label="工具型態"></div>
+      <div id="mobileTools"></div>
     </dialog>
+      <div id="views" role="group">
+        <button type="button" data-view="grid" aria-pressed="true"></button>
+        <button type="button" data-view="list" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div id="searchNote" role="status"></div>
+    <div id="activeFilters" role="group" class="actbar"></div>
+    <div id="results" class="grid" aria-busy="true" tabindex="-1">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </main>
 
-    <main>
-      <div id="activeFilters" class="actbar" aria-label="目前篩選條件"></div>
-      <div id="count" class="count" aria-live="polite"></div>
-      <div id="results" class="grid" aria-busy="true"></div>
-    </main>
-  </div>
+  <dialog id="recentDialog" class="modal" aria-labelledby="recentTitle">
+    <div class="modalhead"><h2 id="recentTitle"></h2><button class="close" type="button" data-close="recentDialog">×</button></div>
+    <div class="modalbody">
+      <div id="recentItems"></div>
+      <button type="button" id="clearRecent"></button>
+    </div>
+  </dialog>
 
   <footer>
     <div class="wrap">

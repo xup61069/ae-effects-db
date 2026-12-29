@@ -7,6 +7,7 @@ export function readUrlState(url = new URL(location.href)) {
     if (Array.isArray(parsed)) compare = parsed.slice(0, 4);
   } catch (_) {}
   return {
+    origin:params.get("origin") || "",
     query:params.get("q") || "",
     categories:parseSet("cat"), sources:parseSet("src"), kinds:parseSet("kind"),
     sort:params.get("sort") || "latest", lang:["en", "ja"].includes(params.get("lang")) ? params.get("lang") : "zh",
@@ -18,6 +19,7 @@ export function writeUrlState(state, {push = false} = {}) {
   const url = new URL(location.href);
   url.hash = "";
   const set = (key, value) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+  set("origin", state.origin);
   set("q", state.query?.trim());
   set("cat", [...state.categories].join(","));
   set("src", [...state.sources].join(","));
@@ -43,6 +45,7 @@ const knownValues = (values, allowed) => allowed instanceof Set ? new Set([...va
 export function restoreResolvedState(raw, byId, legacyMap, allowed = {}) {
   return {
     ...raw,
+    origin:allowed.origins?.has(raw.origin) ? raw.origin : "",
     categories:knownValues(raw.categories, allowed.categories),
     sources:knownValues(raw.sources, allowed.sources),
     kinds:knownValues(raw.kinds, allowed.kinds),

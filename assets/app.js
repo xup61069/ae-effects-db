@@ -1,3 +1,4 @@
+import {icon, toolIcon} from "./art.js";
 import {
   autocomplete, configureSearch, normalizeText, parseTerms, searchWithFallback,
 } from "./search.js";
@@ -9,6 +10,33 @@ import {registerPwa} from "./pwa.js";
 
 const FILES = ["red-giant", "universe", "sapphire", "continuum", "builtin-ae", "aescripts", "third-party", "booth", "gumroad", "installed", "recipes"];
 const SOURCE_ORDER = [...FILES];
+
+const $ = id => document.getElementById(id);
+const storageKey = key => `ae-effects-db:${key}:v1`;
+function preference(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(storageKey(key))) ?? fallback; }
+  catch { return fallback; }
+}
+function savePreference(key, value) {
+  try { localStorage.setItem(storageKey(key), JSON.stringify(value)); }
+  catch { /* Keep working in memory when storage is blocked. */ }
+}
+let recent = [];
+function showRecent() {
+  $("clearRecent").hidden = !recent.length;
+  $("recentItems").innerHTML = recent.map(id => {
+    const item = BY_ID.get(id);
+    const source = item.suite || item.vendor || localeData().sources[item._src];
+    return `<button type="button" data-detail="${escapeHtml(id)}">${toolIcon(item)}<span>${escapeHtml(item.name)}<small>${escapeHtml(source)}</small></span></button>`;
+  }).join("") || `<p>${escapeHtml(t("noRecent"))}</p>`;
+  if (!$("recentDialog").open) $("recentDialog").showModal();
+}
+function setView(mode) {
+  $("results").classList.toggle("list", mode === "list");
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.view === mode));
+  });
+}
 
 let DATA = [];
 let BY_ID = new Map();
@@ -92,6 +120,7 @@ async function loadLocale(lang, version) {
 function resolveLegacy(value) { return resolveKey(value, BY_ID, LEGACY); }
 
 async function boot() {
+  setView(preference("view", "list") === "grid" ? "grid" : "list");
   const rawState = readUrlState();
   state = {...rawState, compare:new Set()};
   let manifest = {version:""};
@@ -115,6 +144,7 @@ async function boot() {
   BY_ID = new Map(DATA.map(item => [item.id, item]));
   LEGACY = new Map(DATA.map(item => [item._legacy, item.id]));
   allowedState = {
+    origins:new Set(DATA.map(item => item.suite || item.vendor).filter(Boolean)),
     categories:new Set(DATA.map(item => item.cat).filter(Boolean)),
     sources:new Set(DATA.map(item => item._src).filter(Boolean)),
     kinds:new Set(DATA.map(item => item.kind).filter(Boolean)),
@@ -128,6 +158,9 @@ async function boot() {
     await loadLocale("zh", manifest.version);
   }
   FAVORITES = loadFavorites(resolveLegacy);
+  const historyIds = preference("recent", []);
+  if (Array.isArray(historyIds)) recent = [...new Set(historyIds.filter(id => BY_ID.has(id)))].slice(0, 30);
+  document.querySelectorAll(".searchbox, .mobileSearchWrap").forEach(wrap => wrap.insertAdjacentHTML("afterbegin", icon("search")));
   POPULAR_INDEX = new Map((POPULARITY.featured || []).map((key, index) => [LEGACY.get(key) || key, index]));
   buildFilters();
   applyLanguage();
@@ -164,10 +197,38 @@ function buildFilters() {
   };
 }
 
+const categorySymbols = {
+  glow:"glow", light:"glow", flare:"glow", particles:"particles", color:"color",
+  audio:"audio", text:"text", "3d":"cube", time:"time", stylize:"heat", film:"film",
+  animation:"curve", transition:"film", generate:"shape", expression:"code",
+  utility:"sliders", workflow:"layers", recipe:"layers", mograph:"shape",
+};
+function buildCategoryRail() {
+  const rail = $("quickCategories");
+  rail.innerHTML = filters.cat.keys.map(key =>
+    `<button type="button" data-cat-filter="${escapeHtml(key)}">
+      ${icon(categorySymbols[key] || "label")}<span>${escapeHtml(filters.cat.labelOf(key))}</span>
+      <span class="n"></span>
+    </button>`).join("");
+  filterCategoryRail();
+}
+function filterCategoryRail() {
+  const query = normalizeText($("findCategory").value);
+  let found = false;
+  for (const button of $("quickCategories").children) {
+    const key = button.dataset.catFilter;
+    const names = Object.values(globalThis.AE_I18N.locales).map(locale => locale.categories[key]);
+    button.hidden = ![key, ...names].some(name => normalizeText(name || "").includes(query));
+    found ||= !button.hidden;
+  }
+  $("noCategory").hidden = found;
+}
+
 function selectedBy(item, omitted = "") {
   return (omitted === "cat" || !state.categories.size || state.categories.has(item.cat)) &&
     (omitted === "src" || !state.sources.size || state.sources.has(item._src)) &&
     (omitted === "kind" || !state.kinds.size || state.kinds.has(item.kind)) &&
+    (!state.origin || state.origin === (item.suite || item.vendor)) &&
     (!state.favoritesOnly || FAVORITES.has(item.id));
 }
 
@@ -175,13 +236,23 @@ function syncFilterCounts(queryMatches) {
   for (const filter of Object.values(filters)) {
     const counts = {};
     queryMatches.filter(match => selectedBy(match.item, filter.id)).forEach(match => { const key = filter.keyOf(match.item); counts[key] = (counts[key] || 0) + 1; });
+    filter.counts = counts;
     filter.panel.querySelectorAll("[data-k]").forEach(option => {
       const count = counts[option.dataset.k] || 0, selected = filter.set.has(option.dataset.k);
       option.querySelector(".label").textContent = filter.labelOf(option.dataset.k);
       option.querySelector(".n").textContent = count;
       option.classList.toggle("on", selected); option.setAttribute("aria-pressed", String(selected)); option.disabled = !count && !selected;
     });
-    const label = t(filter.labelKey); filter.button.textContent = filter.set.size ? `${label} (${filter.set.size}) ▾` : `${label} ▾`;
+    if (filter.id === "cat") {
+      for (const option of $("quickCategories").children) {
+        const key = option.dataset.catFilter, count = counts[key] || 0;
+        option.querySelector(".n").textContent = count;
+        option.setAttribute("aria-pressed", String(filter.set.has(key)));
+        option.disabled = !count && !filter.set.has(key);
+      }
+    }
+    const label = t(filter.labelKey);
+    filter.button.innerHTML = `${escapeHtml(label)}${filter.set.size ? " (" + filter.set.size + ")" : ""}${icon("down")}`;
     filter.button.classList.toggle("active", filter.set.size > 0);
   }
 }
@@ -220,21 +291,26 @@ function render(preserveLimit = false) {
   if (!preserveLimit) visibleLimit = 60;
   const {matches, note, usedTerms, corrections} = searchResults();
   currentResults = matches;
-  const summaryCounts = matches.reduce((output, match) => ({...output, [match.item.kind]:(output[match.item.kind] || 0) + 1}), {});
-  const browsing = !(state.query || state.categories.size || state.sources.size || state.kinds.size || state.favoritesOnly);
-  const summary = Object.entries(summaryCounts).map(([kind, count]) => {
+  const browsing = !(state.origin || state.query || state.categories.size || state.sources.size || state.kinds.size || state.favoritesOnly);
+  const format = number => number.toLocaleString(localeData().locale);
+  const summary = ["plugin","script","builtin","recipe"].map(kind => {
+    const count = filters.kind.counts[kind] || 0;
     const on = state.kinds.has(kind);
-    return `<button type="button" class="kindchip kind-${escapeHtml(kind)}${on ? " on" : ""}" data-kind-filter="${escapeHtml(kind)}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(localeData().kinds[kind] || kind)} ${count}</button>`;
+    return `<button type="button" class="kindchip kind-${kind}" data-kind-filter="${kind}" aria-pressed="${on}" ${!count && !on ? "disabled" : ""}>${escapeHtml(t(kind))}<span>${format(count)}</span></button>`;
   }).join("");
-  const lead = `<button type="button" class="countbrowse${browsing ? " on" : ""}" data-clear-all="1" aria-pressed="${browsing ? "true" : "false"}">${escapeHtml(browsing ? t("browsingAll", {count:matches.length}) : t("results", {count:matches.length}))}</button>`;
-  document.getElementById("count").innerHTML = `${lead}${note ? ` <span>· ${escapeHtml(note)}</span>` : ""}<span class="summary">${summary}</span>`;
+  const label = browsing ? t("browsingAll") : t("results", {count:format(matches.length)});
+  const lead = `<button type="button" class="countbrowse" data-clear-all="1" aria-pressed="${browsing}" title="${escapeHtml(t("browsingAll"))}">${escapeHtml(label)}${browsing ? `<span>${format(matches.length)}</span>` : ""}</button>`;
+  $("count").innerHTML = `${lead}<span class="summary">${summary}</span>`;
+  $("searchNote").textContent = note;
+  $("explore").setAttribute("aria-pressed", String(!state.favoritesOnly && !state.categories.size));
+  $("results").classList.toggle("popular", state.sort === "popular");
   renderActiveFilters(); syncFavoriteButton(); syncCompareTray(); syncInputs(); writeUrlState(state);
   const box = document.getElementById("results");
   box.setAttribute("aria-busy", "false");
   if (!matches.length) {
     const suggestionButtons = corrections.map(value => `<button type="button" data-q="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join("");
-    const filtered = state.categories.size || state.sources.size || state.kinds.size || state.favoritesOnly;
-    box.innerHTML = `<div class="empty"><p>${escapeHtml(t(filtered ? "emptyFiltered" : "emptySearch"))}</p>${suggestionButtons ? `<div class="emptySuggestions"><span>${escapeHtml(t("didYouMean"))}</span>${suggestionButtons}</div>` : ""}<button type="button" data-clear-all="1">${escapeHtml(t("clearAll"))}</button></div>`;
+    const filtered = state.origin || state.categories.size || state.sources.size || state.kinds.size || state.favoritesOnly;
+    box.innerHTML = `<div class="empty"><p>${escapeHtml(t(state.favoritesOnly && !FAVORITES.size ? "noSaved" : filtered ? "emptyFiltered" : "emptySearch"))}</p>${suggestionButtons ? `<div class="emptySuggestions"><span>${escapeHtml(t("didYouMean"))}</span>${suggestionButtons}</div>` : ""}<button type="button" data-clear-all="1">${escapeHtml(t("clearAll"))}</button></div>`;
     return;
   }
   const context = {t, kindLabels:localeData().kinds, categoryLabels:localeData().categories, sourceLabels:localeData().sources, favoriteIds:FAVORITES, compareIds:state.compare, terms:usedTerms, officialUrl, officialCategory, popularity, reasonLabel, activeKinds:state.kinds, activeCats:state.categories};
@@ -248,6 +324,7 @@ function render(preserveLimit = false) {
 function renderActiveFilters() {
   const values = [];
   for (const filter of Object.values(filters)) for (const key of filter.set) values.push(`<button class="a" type="button" data-filter="${filter.id}" data-value="${escapeHtml(key)}">${escapeHtml(filter.labelOf(key))}<span aria-hidden="true">×</span></button>`);
+  if (state.origin) values.push(`<button class="a" type="button" data-filter="origin">${escapeHtml(state.origin)}<span aria-hidden="true">×</span></button>`);
   if (state.favoritesOnly) values.push(`<button class="a" type="button" data-filter="fav">${escapeHtml(t("favoritesOnly"))}<span aria-hidden="true">×</span></button>`);
   if (values.length) values.push(`<button class="allclr" type="button" data-clear-all="1">${escapeHtml(t("clearAll"))}</button>`);
   document.getElementById("activeFilters").innerHTML = values.join("");
@@ -256,11 +333,13 @@ function renderActiveFilters() {
 function syncInputs() {
   for (const id of ["q", "mq"]) { const input = document.getElementById(id); if (input && input.value !== state.query) input.value = state.query; }
   document.getElementById("clearQ").hidden = !state.query; document.getElementById("clearMq").hidden = !state.query;
-  document.getElementById("sort").value = state.sort;
+  $("sort").value = state.sort;
+  const label = $("sort").selectedOptions[0].textContent.replace(/^.*?[:：]\s*/, "");
+  $("sortLabel").innerHTML = `${icon("sort")} ${escapeHtml(label)} ${icon("down")}`;
 }
 function syncFavoriteButton() {
   const button = document.getElementById("favBtn"); button.classList.toggle("active", state.favoritesOnly); button.setAttribute("aria-pressed", String(state.favoritesOnly));
-  button.innerHTML = `${state.favoritesOnly ? "★" : "☆"} ${escapeHtml(t("favoritesOnly"))}<span class="n">${FAVORITES.size}</span>`;
+  button.innerHTML = `${icon("bookmark")}${escapeHtml(t("saved"))}<span class="n">${FAVORITES.size}</span>`;
 }
 function syncCompareTray() {
   const tray = document.getElementById("compareTray"); tray.hidden = state.compare.size === 0;
@@ -277,9 +356,38 @@ function adoptHistoryState(next) {
   }
   state = next;
 }
-function clearAll() { state.categories.clear(); state.sources.clear(); state.kinds.clear(); state.favoritesOnly = false; state.query = ""; commitState(); render(); }
+function resetFilters() {
+  state.query = "";
+  state.origin = "";
+  state.categories.clear();
+  state.sources.clear();
+  state.kinds.clear();
+  state.favoritesOnly = false;
+}
+function clearAll() { resetFilters(); commitState(); render(); }
+
+function browseFromDetail(facet) {
+  const item = BY_ID.get(state.item);
+  if (!item) return;
+  lastCardOpener = null;
+  closeDetail({write:false});
+  resetFilters();
+  if (facet === "kind") state.kinds.add(item.kind);
+  if (facet === "cat") state.categories.add(item.cat);
+  if (facet === "origin") {
+    state.origin = item.suite || item.vendor || "";
+    if (!state.origin) state.sources.add(item._src);
+  }
+  commitState();
+  render();
+  $("activeFilters").querySelector("button")?.focus({preventScroll:true});
+  scrollToPageTop();
+}
 function goHome() {
-  state.query = ""; state.categories.clear(); state.sources.clear(); state.kinds.clear(); state.favoritesOnly = false;
+  $("findCategory").value = "";
+  filterCategoryRail();
+  scrollToPageTop();
+  resetFilters();
   state.compare.clear(); state.item = ""; state.sort = "latest"; visibleLimit = 60;
   writeUrlState(state);
   render();
@@ -289,6 +397,11 @@ let lastCardOpener = null;
 
 function openDetail(id, {write = true} = {}) {
   const item = BY_ID.get(id); if (!item) return;
+  if (id !== state.item || !$("detailDialog").open) {
+    recent = [id, ...recent.filter(key => key !== id)].slice(0, 30);
+    savePreference("recent", recent);
+    $("detailDialog").scrollTop = 0;
+  }
   state.item = id; document.getElementById("detailTitle").textContent = item.name;
   document.getElementById("detailBody").innerHTML = detailMarkup(item, {t, kindLabels:localeData().kinds, categoryLabels:localeData().categories, sourceLabels:localeData().sources, byId:BY_ID, favoriteIds:FAVORITES, compareIds:state.compare, officialUrl, officialCategory, popularity});
   const dialog = document.getElementById("detailDialog"); if (!dialog.open) dialog.showModal();
@@ -302,8 +415,26 @@ function applyLanguage() {
   const messages = localeData().messages;
   document.documentElement.lang = localeData().htmlLang; document.title = messages.pageTitle;
   const text = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
-  text("siteTitle", messages.siteTitle); text("siteSubtitle", messages.subtitle); text("favManageBtn", messages.favoritesManage); text("aiBtn", messages.aiButton);
-  text("filterDialogTitle", messages.filtersTitle); text("filterClose", messages.close); text("mobileFilterToggle", messages.filtersTitle);
+  text("headline", messages.siteTitle); text("siteSubtitle", messages.subtitle);
+  text("recentTitle", messages.recent); text("clearRecent", messages.clearRecent);
+  document.querySelector(".skip").textContent = messages.skip;
+  $("explore").innerHTML = icon("explore") + escapeHtml(messages.explore);
+  text("categoryHeading", messages.category);
+  text("noCategory", messages.noCategory);
+  $("findCategory").placeholder = messages.findCategory;
+  $("findCategory").setAttribute("aria-label", messages.findCategory);
+  buildCategoryRail();
+  $("recentBtn").innerHTML = icon("recent") + escapeHtml(messages.recent);
+  $("favManageBtn").innerHTML = icon("down") + `<span>${escapeHtml(messages.favoritesManage)}</span>`;
+  $("aiBtn").innerHTML = icon("ai") + escapeHtml(messages.aiButton);
+  $("aiBtn").title = messages.aiTitle;
+  $("views").setAttribute("aria-label", messages.layout);
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.innerHTML = icon(button.dataset.view);
+    button.title = t(button.dataset.view);
+    button.setAttribute("aria-label", button.title);
+  });
+  text("filterDialogTitle", messages.filtersTitle); text("filterClose", messages.close); $("mobileFilterToggle").innerHTML = icon("filter") + escapeHtml(messages.filtersTitle);
   text("compareTitle", messages.compareTitle); text("compareOpen", messages.compare); text("compareClear", messages.clear);
   text("favoritesDialogTitle", messages.favoritesManage); text("favoritesHelp", messages.favoritesHelp);
   text("favExport", messages.exportFavorites); text("favImport", messages.importFavorites); text("favClearAll", messages.clearFavorites);
@@ -311,7 +442,10 @@ function applyLanguage() {
   const attrs = (id, values) => { const element = document.getElementById(id); if (element) Object.entries(values).forEach(([key, value]) => element.setAttribute(key, value)); };
   attrs("q", {placeholder:messages.searchPlaceholder, "aria-label":messages.searchAria}); attrs("mq", {placeholder:messages.mobileSearchPlaceholder, "aria-label":messages.searchAria});
   attrs("clearQ", {"aria-label":messages.clearSearch}); attrs("clearMq", {"aria-label":messages.clearSearch}); attrs("sort", {"aria-label":messages.sortTitle});
-  attrs("kindLegend", {"aria-label":messages.kindLegend});
+  attrs("favManageBtn", {"aria-label":messages.favoritesManage, title:messages.favoritesManageTitle});
+  attrs("backTop", {"aria-label":messages.backTop});
+  attrs("activeFilters", {"aria-label":messages.filtersTitle});
+  document.querySelectorAll("[data-clear]").forEach(button => button.textContent = "× " + messages.clear);
   document.querySelectorAll("#languageSwitch [data-lang]").forEach(button => { const active = button.dataset.lang === state.lang; button.classList.toggle("on", active); button.setAttribute("aria-pressed", String(active)); });
   document.querySelectorAll("[data-close]").forEach(button => button.setAttribute("aria-label", messages.close));
   const sort = document.getElementById("sort"), sortLabelByMode = {
@@ -319,8 +453,7 @@ function applyLanguage() {
     name:"sortName", category:"sortCategory", source:"sortSource",
   };
   [...sort.options].forEach(option => { option.textContent = messages[sortLabelByMode[option.value]]; });
-  document.getElementById("kindLegend").innerHTML = `<span><i class="plugin"></i>${escapeHtml(localeData().kinds.plugin)}</span><span><i class="script"></i>${escapeHtml(localeData().kinds.script)}</span><span><i class="builtin"></i>${escapeHtml(localeData().kinds.builtin)}</span><span><i class="recipe"></i>${escapeHtml(localeData().kinds.recipe)}</span>`;
-  document.getElementById("hintBox").innerHTML = `${escapeHtml(messages.try)} ${localeData().hints.map(value => `<button type="button" data-q="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join(" · ")}`;
+  document.getElementById("hintBox").innerHTML = `${escapeHtml(messages.try)} ${localeData().hints.map(value => `<button type="button" data-q="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join("")}`;
   document.getElementById("footerSummary").innerHTML = `${escapeHtml(t("footerTotal", {count:DATA.length}))} · ${escapeHtml(messages.footerOfficial)} · ${escapeHtml(messages.footerImage)}`;
   for (const filter of Object.values(filters)) { filter.labelOf = filter.id === "cat" ? key => localeData().categories[key] || key : filter.id === "src" ? key => localeData().sources[key] || key : key => localeData().kinds[key] || key; }
 }
@@ -351,7 +484,7 @@ function bindSuggestionKeyboard(input, list) {
       if (list.hidden) renderSuggestions(input);
       const options = list.querySelectorAll('[role="option"]');
       if (options.length) { event.preventDefault(); focusSuggestion(list, event.key === "ArrowDown" ? 0 : options.length - 1); }
-    } else if (event.key === "Escape") hideSuggestions();
+    } else if (event.key === "Escape" || (event.key === "Enter" && !event.isComposing)) hideSuggestions();
   });
   list.addEventListener("focusin", event => {
     const option = event.target.closest?.('[role="option"]');
@@ -374,6 +507,10 @@ function scheduleSearch(value) { state.query = value; clearTimeout(searchTimer);
 function setupResponsiveFilters() {
   const media = matchMedia("(max-width:640px)"), dialog = document.getElementById("filterDialog");
   const sync = () => {
+    const target = $("mobileTools");
+    (media.matches ? target : $("favoritesNav")).append($("favManageBtn"));
+    (media.matches ? target : $("assist")).append($("aiBtn"));
+    closePanels();
     if (media.matches) { if (dialog.open && !dialog.matches(":modal")) dialog.close(); }
     else { if (dialog.matches(":modal")) dialog.close(); if (!dialog.open) dialog.setAttribute("open", ""); }
   };
@@ -400,6 +537,18 @@ async function switchLanguage(lang, version) {
 }
 
 function bindEvents(version) {
+  $("findCategory").addEventListener("input", filterCategoryRail);
+  $("recentBtn").addEventListener("click", showRecent);
+  $("clearRecent").addEventListener("click", () => {
+    recent = [];
+    savePreference("recent", recent);
+    showRecent();
+    $("recentDialog").querySelector(".close").focus();
+  });
+  $("views").addEventListener("click", event => {
+    const mode = event.target.closest("[data-view]")?.dataset.view;
+    if (mode) { setView(mode); savePreference("view", mode); }
+  });
   for (const id of ["q", "mq"]) {
     const input = document.getElementById(id), list = document.getElementById(id === "mq" ? "mobileSuggestions" : "suggestions");
     input.addEventListener("input", event => { scheduleSearch(event.target.value); renderSuggestions(input); });
@@ -409,7 +558,7 @@ function bindEvents(version) {
   document.getElementById("clearMq").addEventListener("click", () => { scheduleSearch(""); document.getElementById("mq").focus(); });
   document.getElementById("siteTitle").addEventListener("click", event => { event.preventDefault(); goHome(); });
   document.getElementById("sort").addEventListener("change", event => { state.sort = event.target.value; commitState(); render(); });
-  document.getElementById("favBtn").addEventListener("click", () => { state.favoritesOnly = !state.favoritesOnly; commitState(); render(); });
+  document.getElementById("favBtn").addEventListener("click", () => { state.favoritesOnly = !state.favoritesOnly; commitState(); render(); scrollToPageTop(); });
   document.getElementById("favManageBtn").addEventListener("click", () => document.getElementById("favoritesDialog").showModal());
   document.getElementById("favExport").addEventListener("click", () => downloadFavorites(FAVORITES));
   document.getElementById("favImport").addEventListener("click", () => document.getElementById("favImportFile").click());
@@ -427,25 +576,34 @@ function bindEvents(version) {
     if (dialog.matches(":modal")) dialog.close();
     showToast((await copyText(prompt)) ? t("aiCopied") : t("aiCopyFailed"));
   });
-  document.addEventListener("click", delegatedClick); document.addEventListener("keydown", event => { if (event.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); document.getElementById(matchMedia("(max-width:640px)").matches ? "mq" : "q").focus(); } else if (event.key === "Escape") closePanels(); });
+  document.addEventListener("click", delegatedClick); document.addEventListener("keydown", event => { if (event.key === "/" && !document.querySelector("dialog:modal") && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); document.getElementById(matchMedia("(max-width:640px)").matches ? "mq" : "q").focus(); } else if (event.key === "Escape") closePanels(); });
   window.addEventListener("popstate", () => { const restored = restoreResolvedState(readUrlState(), BY_ID, LEGACY, allowedState); adoptHistoryState(restored); const lang = state.lang; loadLocale(lang, version).then(applied => { if (!applied) return; applyLanguage(); appliedLang = lang; render(); if (state.item) openDetail(state.item, {write:false}); else closeDetail({write:false}); }).catch(error => { if (state.lang === lang) { state.lang = appliedLang; writeUrlState(state); showToast(t("loadLocaleError", {error:error.message})); } }); });
 }
 
 function delegatedClick(event) {
+  if (!event.target.closest(".dd, .searchbox, .mobileSearchWrap")) closePanels();
+  const copy = event.target.closest("[data-copy-name]");
+  if (copy) {
+    const name = BY_ID.get(copy.dataset.copyName).name;
+    copyText(name).then(ok => ok ? showToast(t("nameCopied")) : prompt(t("copyName"), name));
+    return;
+  }
+  const browse = event.target.closest?.("#detailDialog [data-browse]");
+  if (browse) { browseFromDetail(browse.dataset.browse); return; }
   const close = event.target.closest?.("[data-close]"); if (close) { const dialog = document.getElementById(close.dataset.close); if (close.dataset.close === "detailDialog") closeDetail(); else dialog?.close(); return; }
-  const detail = event.target.closest?.("[data-detail]"); if (detail) { openDetail(detail.dataset.detail); return; }
+  const detail = event.target.closest?.("[data-detail]"); if (detail) { if ($("recentDialog").open) $("recentDialog").close(); openDetail(detail.dataset.detail); return; }
   const compare = event.target.closest?.("[data-compare]"); if (compare) { toggleCompare(compare.dataset.compare); return; }
   const favorite = event.target.closest?.("[data-favorite]"); if (favorite) { const id = favorite.dataset.favorite; FAVORITES.has(id) ? FAVORITES.delete(id) : FAVORITES.add(id); saveFavorites(FAVORITES); render(true); if (state.item) openDetail(id, {write:false}); return; }
   const share = event.target.closest?.("[data-share-detail]"); if (share) { const url = new URL(location.href); url.searchParams.set("item", share.dataset.shareDetail); navigator.clipboard?.writeText(String(url)).then(() => { share.textContent = t("copied"); }).catch(() => prompt(t("copyUrl"), url)); return; }
-  const query = event.target.closest?.("[data-q]"); if (query) { state.query = query.dataset.q; commitState(); render(); scrollToPageTop(); return; }
+  const query = event.target.closest?.("[data-q]"); if (query) { if ($("detailDialog").open) { lastCardOpener = null; closeDetail({write:false}); } state.query = query.dataset.q; commitState(); render(); scrollToPageTop(); return; }
   const kindFilter = event.target.closest?.("[data-kind-filter]"); if (kindFilter) { state.kinds.has(kindFilter.dataset.kindFilter) ? state.kinds.delete(kindFilter.dataset.kindFilter) : state.kinds.add(kindFilter.dataset.kindFilter); commitState(); render(); scrollToPageTop(); return; }
   const catFilter = event.target.closest?.("[data-cat-filter]"); if (catFilter) { state.categories.has(catFilter.dataset.catFilter) ? state.categories.delete(catFilter.dataset.catFilter) : state.categories.add(catFilter.dataset.catFilter); commitState(); render(); scrollToPageTop(); return; }
   const suggestion = event.target.closest?.("[data-suggestion]"); if (suggestion) { selectSuggestion(suggestion); return; }
-  const active = event.target.closest?.("[data-filter]"); if (active) { if (active.dataset.filter === "fav") state.favoritesOnly = false; else filters[active.dataset.filter]?.set.delete(active.dataset.value); commitState(); render(); return; }
+  const active = event.target.closest?.("[data-filter]"); if (active) { if (active.dataset.filter === "origin") state.origin = ""; else if (active.dataset.filter === "fav") state.favoritesOnly = false; else filters[active.dataset.filter]?.set.delete(active.dataset.value); commitState(); render(); return; }
   if (event.target.closest?.("[data-clear-all]")) { event.preventDefault(); clearAll(); scrollToPageTop(); return; }
-  const cardOpen = event.target.closest?.("[data-open-detail]"); if (cardOpen) { openDetail(cardOpen.dataset.openDetail); return; }
+  const cardOpen = event.target.closest?.("[data-open-detail]"); if (cardOpen) { lastCardOpener = cardOpen; openDetail(cardOpen.dataset.openDetail); return; }
   const card = event.target.closest?.(".card"); if (card && !event.target.closest?.("a, button, input, select, textarea, label")) { lastCardOpener = event.target.closest?.("[tabindex]") || card; openDetail(card.dataset.id); return; }
-  if (!event.target.closest?.(".dd")) closePanels();
+
 }
 
 async function copyText(text) {

@@ -569,3 +569,67 @@ test("PWA update waits for explicit activation and reloads", async ({page}) => {
   await expect(page.locator(".card").first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller.scriptURL)).toContain("e2e-update=1");
 });
+
+test("view preference and recent tools preserve same-name entries by source", async ({page}) => {
+  await ready(page, "/?q=ColorFlow");
+  await page.locator('[data-view="grid"]').click();
+  await expect(page.locator("#results")).not.toHaveClass(/list/);
+  await page.locator('[data-view="list"]').click();
+  for (const id of ["aescripts-colorflow", "booth-colorflow-riesz"]) {
+    await page.locator(`.card[data-id="${id}"] .desc`).click();
+    await expect(page.locator("#detailDialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  await page.reload();
+  await expect(page.locator("#results")).toHaveClass(/list/);
+  await page.locator("#recentBtn").click();
+  const entries = page.locator("#recentItems button");
+  await expect(entries).toHaveCount(2);
+  await expect(entries.first()).toHaveAttribute("data-detail", "booth-colorflow-riesz");
+  await entries.last().click();
+  await expect(page).toHaveURL(/item=aescripts-colorflow/);
+  await page.keyboard.press("Escape");
+  await page.locator("#recentBtn").click();
+  await page.locator("#clearRecent").click();
+  await expect(entries).toHaveCount(0);
+});
+
+test("category rail accepts localized names and shares the current filters", async ({page}) => {
+  await ready(page);
+  const rail = page.locator("#quickCategories");
+  await page.locator("#findCategory").fill("グロー");
+  const glow = rail.locator('[data-cat-filter="glow"]');
+  await expect(glow).toBeVisible();
+  await glow.click();
+  await expect(page).toHaveURL(/cat=glow/);
+  await expect(page.locator('#catPanel [data-k="glow"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-lang="en"]').click();
+  await expect(glow).toContainText("Glow");
+  await page.locator('#activeFilters [data-value="glow"]').click();
+  await expect(glow).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#findCategory").fill("nonexistent123");
+  await expect(page.locator("#noCategory")).toBeVisible();
+});
+
+test("detail badges browse kind, category and exact author with back navigation", async ({page}) => {
+  await page.setViewportSize({width:390, height:844});
+  await ready(page, "/?kind=plugin%2Crecipe&item=aescripts-heatmap");
+  const dialog = page.locator("#detailDialog");
+  for (const [facet, value] of [["kind", "plugin"], ["cat", "stylize"], ["origin", "Pixel Sorter Studio"]]) {
+    const button = dialog.locator(`button[data-browse="${facet}"]`);
+    await expect(button).toBeVisible();
+    await button.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect.poll(() => page.evaluate(() => Object.fromEntries(new URL(location.href).searchParams))).toEqual({[facet]:value});
+    await expect(page.locator(".card[data-id=aescripts-heatmap]")).toBeVisible();
+    if (facet !== "origin") {
+      await page.goBack();
+      await expect(dialog).toBeVisible();
+    }
+  }
+  await page.reload();
+  const expected = CATALOG.filter(item => (item.suite || item.vendor) === "Pixel Sorter Studio");
+  await expect(page.locator(".card .src")).toHaveText(expected.map(item => item.vendor));
+  await page.locator('#activeFilters [data-filter="origin"]').click();
+  await expect(page).not.toHaveURL(/origin=/);
+});
