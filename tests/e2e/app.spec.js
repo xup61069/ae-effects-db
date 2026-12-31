@@ -579,9 +579,12 @@ test("view preference and recent tools preserve same-name entries by source", as
     await page.locator(`.card[data-id="${id}"] .desc`).click();
     await expect(page.locator("#detailDialog")).toBeVisible();
     await page.keyboard.press("Escape");
+    await expect(page.locator("#detailDialog")).toBeHidden();
+    await expect.poll(() => page.evaluate(() => new URL(location.href).searchParams.has("item"))).toBe(false);
   }
   await page.reload();
   await expect(page.locator("#results")).toHaveClass(/list/);
+  await expect(page.locator(".card")).toHaveCount(2);
   await page.locator("#recentBtn").click();
   const entries = page.locator("#recentItems button");
   await expect(entries).toHaveCount(2);
@@ -613,23 +616,33 @@ test("category rail accepts localized names and shares the current filters", asy
 
 test("detail badges browse kind, category and exact author with back navigation", async ({page}) => {
   await page.setViewportSize({width:390, height:844});
-  await ready(page, "/?kind=plugin%2Crecipe&item=aescripts-heatmap");
+  const originOf = item => item.suite || item.vendor;
+  const target = [...CATALOG].sort((a, b) =>
+    String(b.updated || b.released || "").localeCompare(String(a.updated || a.released || "")))[0];
+  const id = target.id;
+  const origin = originOf(target);
+  await ready(page, `/?kind=plugin%2Crecipe&item=${encodeURIComponent(id)}`);
   const dialog = page.locator("#detailDialog");
-  for (const [facet, value] of [["kind", "plugin"], ["cat", "stylize"], ["origin", "Pixel Sorter Studio"]]) {
+  for (const [facet, value] of [["kind", target.kind], ["cat", target.cat], ["origin", origin]]) {
     const button = dialog.locator(`button[data-browse="${facet}"]`);
     await expect(button).toBeVisible();
     await button.press("Enter");
     await expect(dialog).toBeHidden();
     await expect.poll(() => page.evaluate(() => Object.fromEntries(new URL(location.href).searchParams))).toEqual({[facet]:value});
-    await expect(page.locator(".card[data-id=aescripts-heatmap]")).toBeVisible();
+    await expect(page.locator(`.card[data-id="${id}"]`)).toBeVisible();
     if (facet !== "origin") {
       await page.goBack();
       await expect(dialog).toBeVisible();
     }
   }
   await page.reload();
-  const expected = CATALOG.filter(item => (item.suite || item.vendor) === "Pixel Sorter Studio");
-  await expect(page.locator(".card .src")).toHaveText(expected.map(item => item.vendor));
+  const expected = CATALOG.filter(item => originOf(item) === origin);
+  if (expected.length <= 60) {
+    await expect(page.locator(".card .src")).toHaveText(expected.map(originOf));
+  } else {
+    await expect(page.locator(".card")).toHaveCount(60);
+    await expect(page.locator(".card .src")).toHaveText(Array(60).fill(origin));
+  }
   await page.locator('#activeFilters [data-filter="origin"]').click();
   await expect(page).not.toHaveURL(/origin=/);
 });
