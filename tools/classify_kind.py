@@ -52,6 +52,7 @@ KIND_OVERRIDES = {
     "Holora": "plugin",
     "Influx": "plugin",
     "Interlaced Glitch": "plugin",
+    "Ishida Box Builder": "script",
     "Island Chatter": "plugin",
     "Jlitch": "plugin",
     "LayerRender": "plugin",
